@@ -17,10 +17,16 @@ module.exports = class {
   async render ({ rawCss, rawFilepath }) {
     return await postcss([
       require('postcss-import'),
-      require('postcss-omit-import-tilde'),
+      require('postcss-mixins'),
       require('postcss-nested'),
       require('postcss-simple-vars'),
-      require('precss'),
+      require('postcss-preset-env')({
+        features: {
+          'nesting-rules': false
+        },
+        autoprefixer: false
+      }),
+      require('autoprefixer'),
       require('cssnano')
     ])
       .process(rawCss, { from: rawFilepath })
